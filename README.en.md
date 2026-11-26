@@ -10,6 +10,8 @@ small tools, to turn it into a system instead of starting from scratch with ever
 
 📖 [Guide](https://inematds.github.io/claude-edita-seu-video/guia/en/) (landing page + step-by-step): **https://inematds.github.io/claude-edita-seu-video/guia/en/**
 
+🎬 Vídeo: https://www.youtube.com/watch?v=OoSlNZaieuE
+
 ## What it is
 
 **Recording is the easy part. Editing is what eats up your week.** This free kit teaches Claude Code (Anthropic’s AI that

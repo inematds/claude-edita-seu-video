@@ -10,6 +10,8 @@ herramientas pequeñas, para convertirlo en un sistema y no empezar de cero con 
 
 📖 Guía (landing + paso a paso): **https://inematds.github.io/claude-edita-seu-video/guia/es/**
 
+🎬 Vídeo: https://www.youtube.com/watch?v=OoSlNZaieuE
+
 ## Qué es
 
 **Grabar es la parte fácil. Lo que se lleva toda la semana es editar.** Este kit gratuito enseña a Claude Code (la IA de Anthropic
