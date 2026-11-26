@@ -9,7 +9,7 @@ Cole no Claude Code ao fim de cada vídeo:
 ```text
 Revise esta conversa e os comentários de revisão deste vídeo.
 1. Cada correção que eu fiz e que vale para os próximos vídeos vira UMA regra em regras/REGRAS.md
-   (uma linha, curta, testável — ex.: "uma página, uma ideia", "no máximo 4 palavras na tela",
+   (uma linha, curta, testável — ex.: "uma tela, uma ideia", "no máximo 4 palavras na tela",
    "a última tomada vale: retake, pausa e respiração saem").
 2. Não duplique regra que já existe; se uma nova contradiz uma antiga, me pergunte qual fica.
 3. Garanta que o CLAUDE.md desta pasta manda ler estilo/meu-estilo.md e regras/REGRAS.md antes de editar.

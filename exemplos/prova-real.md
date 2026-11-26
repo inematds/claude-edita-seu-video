@@ -14,7 +14,7 @@ python3 ferramentas/cortes.py transcript-pt-b01.json --pausa 0.45 --video nei-pt
 4 trechos · antes 03:00.40 · depois 02:59.58 · cortou 00:00.82
 ```
 
-O comando ffmpeg impresso rodou e gerou `cortado.mp4`: **180,9 s → 179,6 s**. Pouco corte porque voz de avatar
+O comando ffmpeg impresso rodou e gerou `cortado.mp4`: **180,9 s → 179,6 s** (o script mede só a fala, 0,82 s de pausas; a diferença para os 1,3 s do arquivo é o silêncio antes da primeira e depois da última palavra, que também sai). Pouco corte porque voz de avatar
 quase não tem pausa; numa gravação de câmera com hesitações o ganho é bem maior. O ponto da prova é que a cadeia
 transcrição → trechos → ffmpeg funciona sem mexer à mão.
 
