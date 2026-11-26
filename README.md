@@ -5,7 +5,7 @@
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
 Você grava, e a edição come a sua semana. Com o Claude, você entrega o bruto e recebe o vídeo editado **no seu
-estilo**: cortes, gráficos, imagens de apoio e som. Este kit é o caminho em 5 passos, com prompts prontos e três
+estilo**: cortes, gráficos, imagens de apoio e som. Este kit é o caminho em 5 passos, com prompts prontos, uma página de revisão e duas
 ferramentas pequenas, para isso virar sistema e não começar do zero a cada vídeo.
 
 📖 Guia (landing + passo a passo): **https://inematds.github.io/claude-edita-seu-video/guia/**
@@ -65,6 +65,7 @@ python3 -m unittest discover -s tests        # 10 testes
 | `ferramentas/revisao.html` | página local: abre o vídeo, 1×/1,5×/2×/3×, tecla C comenta no tempo, exporta `.json` para o Claude |
 | `prompts/01…05` | um prompt por passo |
 | `regras/REGRAS.md` | regras de exemplo; crescem a cada vídeo |
+| `regras/REGRAS-SHORTS.md` | regras de exemplo do vídeo vertical (Shorts/Reels) |
 | `CLAUDE.md` | manda o Claude ler estilo e regras antes de editar |
 
 Exemplos:

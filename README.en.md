@@ -5,7 +5,7 @@
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
 You record, and editing eats up your week. With Claude, you hand over the raw footage and get back an edited video **in your
-style**: cuts, graphics, supporting images, and sound. This kit gives you a 5-step process, with ready-made prompts and three
+style**: cuts, graphics, supporting images, and sound. This kit gives you a 5-step process, with ready-made prompts, a review page, and two
 small tools, to turn it into a system instead of starting from scratch with every video.
 
 📖 [Guide](https://inematds.github.io/claude-edita-seu-video/guia/en/) (landing page + step-by-step): **https://inematds.github.io/claude-edita-seu-video/guia/en/**
@@ -66,6 +66,7 @@ python3 -m unittest discover -s tests        # 10 tests
 | `ferramentas/revisao.html` | local page: opens the video, 1×/1.5×/2×/3× playback, press C to comment at a time, exports `.json` for Claude |
 | `prompts/01…05` | one prompt per step (in Portuguese) |
 | `regras/REGRAS.md` | example rules; they grow with each video |
+| `regras/REGRAS-SHORTS.md` | example rules for vertical video (Shorts/Reels) |
 | `CLAUDE.md` | tells Claude to read the style and rules before editing |
 
 Examples:

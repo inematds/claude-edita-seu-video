@@ -21,4 +21,4 @@ transcrição → trechos → ffmpeg funciona sem mexer à mão.
 ## 3. O jeito de editar
 Os vídeos do INEMA já são montados assim: o Claude escreve o roteiro, monta as cenas em código, sincroniza tudo
 com a transcrição da fala, confere quadro a quadro e segue regras escritas que crescem a cada vídeo. O vídeo que
-explica este kit foi feito desse jeito.
+explica este kit está sendo montado desse jeito.
