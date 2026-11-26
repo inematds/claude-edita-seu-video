@@ -1,0 +1,24 @@
+# Prova real (26/11/2026)
+
+## 1. Testes do kit
+`python3 -m unittest discover -s tests` → **10 testes, OK**. Cobrem: par "comando … comando" em PT e EN, dois comandos
+na mesma fala, chave sem par (fecha no limite), pausa que vira corte, trecho removido, comando ffmpeg, leitura de
+SRT/VTT/JSON do Whisper, a linha de comando de ponta a ponta e a página de revisão sem nada externo.
+
+## 2. Corte de pausas num vídeo de verdade
+Vídeo de avatar de 3 minutos de um explicativo do INEMA, com a transcrição com tempo por palavra que o próprio
+motor de vídeo gerou:
+
+```
+python3 ferramentas/cortes.py transcript-pt-b01.json --pausa 0.45 --video nei-pt-b01.mp4 --saida cortado.mp4
+4 trechos · antes 03:00.40 · depois 02:59.58 · cortou 00:00.82
+```
+
+O comando ffmpeg impresso rodou e gerou `cortado.mp4`: **180,9 s → 179,6 s**. Pouco corte porque voz de avatar
+quase não tem pausa; numa gravação de câmera com hesitações o ganho é bem maior. O ponto da prova é que a cadeia
+transcrição → trechos → ffmpeg funciona sem mexer à mão.
+
+## 3. O jeito de editar
+Os vídeos do INEMA já são montados assim: o Claude escreve o roteiro, monta as cenas em código, sincroniza tudo
+com a transcrição da fala, confere quadro a quadro e segue regras escritas que crescem a cada vídeo. O vídeo que
+explica este kit foi feito desse jeito.
