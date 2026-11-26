@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Claude edits your video: you record, Claude edits in your style</title>
+<meta content="Free kit: give Claude Code your raw video and it edits in your style, with cuts, graphics, supporting images, and sound. Each correction becomes a rule, so the next video takes less time." name="description"/>
+<meta content="Claude edits your video: you record, Claude edits in your style" property="og:title"/>
+<meta content="Editing eats up your week. Hand over the raw footage and get it back edited your way. Free kit at inema.club." property="og:description"/>
+<meta content="https://inematds.github.io/claude-edita-seu-video/guia/assets/banner-en.jpg" property="og:image"/>
+<link href="https://inematds.github.io/claude-edita-seu-video/guia/" hreflang="pt-BR" rel="alternate"/>
+<link href="https://inematds.github.io/claude-edita-seu-video/guia/en/" hreflang="en" rel="alternate"/>
+<link href="https://inematds.github.io/claude-edita-seu-video/guia/es/" hreflang="es" rel="alternate"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
+    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#FACC15; --amb2:#f0c070; --sky:#38bdf8; --pro:#cbd5e1;
+    --fill:#FACC15; --tint:rgba(250,204,21,.12); --ok:#7CE0C6; --bad:#F0918A;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#a16207; --amb2:#a16207; --sky:#0369a1; --pro:#b45309;
+    --fill:#FACC15; --tint:#FEF9C3; --ok:#0E6B55; --bad:#A83426;
+    color-scheme:light;
+  }
+  body.light .hero .glow{opacity:.5}
+  body.light pre{background:#0e0e14;color:#d6d6e0}
+  body.light nav{background:rgba(246,247,249,.85)}
+  body.light .amb{color:var(--txt);background:linear-gradient(transparent 55%,#FACC15 55%)}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:Sora,sans-serif;line-height:1.15;margin:0}
+  a{color:var(--amb);text-decoration:none}
+  body.light main a:not(.btn),body.light footer a{color:#854d0e;text-decoration:underline;text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  code,pre{font-family:"JetBrains Mono",monospace}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+  .mut{color:var(--mut)} .amb{color:var(--amb)}
+  .chip{display:inline-block;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amb);font-weight:600;font-family:Sora}
+  nav{position:sticky;top:0;z-index:30;backdrop-filter:blur(12px);background:rgba(12,12,16,.78);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;gap:22px;height:60px}
+  nav .brand{display:flex;align-items:center;gap:8px;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb);white-space:nowrap}
+  nav .brand .emoji{font-size:1.25rem}
+  nav .sep{color:var(--mut);opacity:.45}
+  nav .inema{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
+  nav .inema:hover{filter:brightness(1.15)}
+  nav .pro{color:var(--pro);font-weight:600;font-size:.88rem;font-family:Sora}
+  nav .pro:hover{filter:brightness(1.15)}
+  nav .clubpro{display:inline-flex;align-items:center;gap:6px}
+  nav .links{margin-left:auto;display:flex;align-items:center;gap:20px;font-size:.92rem}
+  nav .links a.sec{color:var(--mut);white-space:nowrap} nav .links a.sec:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px;font-family:Sora;font-size:.78rem}
+  .lang a{color:var(--mut);padding:.2em .45em;border-radius:6px} .lang a.on{color:var(--amb);background:var(--tint)}
+  .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
+  .tgl:hover{border-color:var(--amb)}
+  .btn{display:inline-block;background:var(--fill);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora;border:0;cursor:pointer;font-size:1rem}
+  .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+  @media(max-width:1360px){nav .links a.opt{display:none}}
+  @media(max-width:900px){nav .links a.sec{display:none}}
+  @media(max-width:620px){nav .wrap{gap:8px;padding:8px 14px;height:auto;flex-wrap:wrap} nav .links{gap:8px;margin-left:0;width:100%;justify-content:space-between} nav .btn{padding:.45em .7em;font-size:.82rem} .tgl{width:34px;height:34px}}
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero .glow{position:absolute;inset:-40% -20% auto auto;width:70%;height:600px;background:radial-gradient(closest-side,rgba(250,204,21,.18),transparent 70%);pointer-events:none}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:74px 22px}
+  .hero h1{font-size:clamp(2rem,4.4vw,3.2rem);font-weight:800;letter-spacing:-.025em}
+  .hero p.lead{font-size:1.15rem;color:var(--mut);margin:1.1em 0 1.6em;max-width:46ch}
+  .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .hero figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000}
+  .hero figure img{width:100%;height:auto;display:block}
+  .hero .wrap.hero2{grid-template-columns:1.05fr .95fr;grid-template-areas:"top f2" "bot f1";column-gap:40px;row-gap:28px;align-items:center}
+  .hero2 .h-top{grid-area:top}.hero2 .h-bot{grid-area:bot}.hero2 .f1{grid-area:f1}.hero2 .f2{grid-area:f2}
+  .hero2 .h-bot p.lead{margin-top:0}
+  @media(max-width:780px){.hero .wrap,.hero .wrap.hero2{grid-template-columns:1fr;grid-template-areas:"top" "f2" "bot" "f1";padding:48px 22px}}
+  .resumo{padding:38px 0 34px;border-bottom:1px solid var(--line)}
+  .resumo p{font-size:1.12rem;line-height:1.7;max-width:74ch;margin:.55em 0 0}
+  section{padding:62px 0;border-bottom:1px solid var(--line)}
+  section h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800;letter-spacing:-.02em}
+  section .sub{color:var(--mut);margin:.6em 0 2em;max-width:66ch}
+  .grid{display:grid;gap:16px}
+  .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:820px){.g3,.g4{grid-template-columns:1fr 1fr}}
+  @media(max-width:540px){.g2,.g3,.g4{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+  .card h3{font-size:1.05rem;margin-bottom:.4em}
+  .card p{color:var(--mut);font-size:.95rem;margin:0}
+  .card p+p{margin-top:.6em}
+  .card ul{margin:8px 0 0;padding-left:20px;color:var(--mut);font-size:.95rem}.card li{margin:6px 0}
+  .card li strong{color:var(--txt)}
+  .quem-img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;margin:0 0 14px;display:block;border:1px solid var(--line)}
+  pre{background:#0a0a0e;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;font-size:.86rem;line-height:1.6;color:#d6d6e0;margin:.4em 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+  footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}
+  .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:4px}
+  /* números */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+  @media(max-width:720px){.stats{grid-template-columns:1fr}}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .stat b{display:block;font:800 clamp(1.9rem,4vw,2.6rem)/1.05 Sora,sans-serif;letter-spacing:-.02em;color:var(--amb)}
+  body.light .stat b{color:var(--txt)}
+  .stat span{display:block;color:var(--mut);font-size:.93rem;margin-top:.5em}
+  .fonte{font-size:.9rem;color:var(--mut);margin-top:14px;max-width:80ch}
+  /* passos */
+  .passo{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;padding:24px 0;border-top:1px solid var(--line)}
+  .passo:first-of-type{border-top:none}
+  .passo .n{width:64px;height:64px;border-radius:14px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;font:800 1.6rem Sora,sans-serif;color:var(--amb)}
+  body.light .passo .n{color:var(--txt);background:var(--fill);border-color:var(--fill)}
+  .passo h3{font-size:1.25rem;margin-bottom:.35em}
+  .passo p{margin:.35em 0;max-width:72ch}
+  .passo .ex{margin-top:.8em;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--fill);border-radius:10px;padding:12px 16px;font-size:.95rem;color:var(--mut);max-width:76ch}
+  .passo .ex b{color:var(--txt)}
+  @media(max-width:540px){.passo{grid-template-columns:1fr}}
+  /* linha do tempo */
+  .prova{background:var(--card);border:1px solid var(--amb);border-radius:16px;padding:26px 26px 22px;margin-top:6px}
+  body.light .prova{border-color:#EAB308}
+  .tl{list-style:none;margin:0;padding:0;counter-reset:t}
+  .tl li{position:relative;padding:0 0 18px 48px;counter-increment:t}
+  .tl li::before{content:counter(t);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:10px;background:var(--fill);color:#1a1206;font:800 .95rem/32px Sora,sans-serif;text-align:center}
+  .tl li::after{content:"";position:absolute;left:15px;top:36px;bottom:4px;width:2px;background:var(--line)}
+  .tl li:last-child::after{display:none}
+  .tl b{font-family:Sora}
+  .tl .h{display:inline-block;font:700 .8rem Sora,sans-serif;color:#1a1206;background:var(--fill);border-radius:6px;padding:.05em .5em;margin-right:.4em}
+  .prova .rod{font-size:.88rem;color:var(--mut);margin-top:14px}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="brand" href="#top"><span class="emoji">🎬</span> Claude edits your video</a>
+<span class="sep">|</span>
+<span class="clubpro">
+<a class="inema" href="https://inema.club" rel="noopener" target="_blank">INEMA.CLUB</a>
+<span class="sep">-</span>
+<a class="pro" href="https://inema.pro" rel="noopener" target="_blank">PRO</a>
+</span>
+<div class="links">
+<a class="sec" href="#explicado">The benefit</a>
+<a class="sec" href="#quem">Who it’s for</a>
+<a class="sec opt" href="#dia">In your day</a>
+<a class="sec opt" href="#como">How it works</a>
+<a class="sec" href="#comecar">Get started</a>
+<a class="sec" href="#prova">The proof</a>
+<span class="lang"><a href="../">PT</a><a class="on" href="./">EN</a><a href="../es/">ES</a></span>
+<button aria-label="Toggle theme" class="tgl" id="themeToggle" title="Toggle theme">🌙</button>
+<a class="btn" href="https://github.com/inematds/claude-edita-seu-video" rel="noopener" target="_blank">GitHub</a>
+</div>
+</div></nav>
+
+<header class="hero" id="top">
+<div class="glow"></div>
+<div class="wrap hero2">
+<div class="h-top"><span class="chip">Free kit · for video makers · runs on Claude Code</span>
+<h1>Editing eats up your week. With <span class="amb">Claude edits your video</span>, you record and Claude edits in your style.</h1></div>
+<figure class="f1"><img alt="Cinema camera on a dolly track and a monitor in a recording studio" src="../assets/hero.jpg"/></figure>
+<div class="h-bot"><p class="lead">Give it your raw video and get it back edited your way: cuts, graphics, supporting images, and sound. Each correction you make becomes a written rule, so the next video takes less time than the last.</p>
+<div class="cta">
+<a class="btn" href="#explicado">What you get</a>
+<a class="btn ghost" href="#comecar">Get started</a>
+</div></div>
+<figure class="f2"><img alt="Claude edits your video: you record, it edits in your style, and each correction becomes a rule" src="../assets/banner-en.jpg"/></figure>
+</div>
+</header>
+
+<main>
+<section class="resumo" id="resumo"><div class="wrap">
+<span class="chip">In a nutshell</span>
+<p><strong>Recording is the easy part. Editing eats up your week.</strong> This free kit teaches Claude Code (Anthropic’s AI that works on your computer) to edit your videos your way. Show it about 5 videos whose editing you like. It describes your style in numbers, edits just 1 minute first for you to approve, suggests supporting images, applies your comments at the exact second, and turns each correction into a rule. It works for people who record lessons, small businesses that post videos, and content creators. You’ll need a computer, a paid Claude subscription, and two free tools that Claude installs with your permission.</p>
+</div></section>
+
+<section id="explicado"><div class="wrap">
+<span class="chip">The benefit</span>
+<h2>From raw footage sitting in a folder <span class="amb">to a video in your style</span></h2>
+<div class="grid g2">
+<div class="card"><h3>😩 Today</h3><p>Recording ends quickly, then you spend the night in an editing program: cutting pauses, searching for images, adjusting the volume. Or you pay an editor and explain your style again for every video.</p><p>The video gets delayed, or never gets made.</p></div>
+<div class="card"><h3>😌 With the kit</h3><p>Give it your raw footage. Claude cuts it, adds the graphics and supporting images you approved, and adjusts the sound. You watch, comment at the exact second, and it makes the changes.</p><p>Today’s corrections become rules. Next time, it gets them right from the start.</p></div>
+</div>
+<div class="stats">
+<div class="stat"><b>~2 h</b><span>That’s how long the first video takes, including teaching it your style. The next ones take less time because the rules are already written.</span></div>
+<div class="stat"><b>60 s</b><span>That’s the first section it edits. Approve the style in 1 minute, over 2 or 3 rounds, before spending time on the whole video.</span></div>
+<div class="stat"><b>1 rule</b><span>For each correction. Anything you had to say once is written down, and it reads it before editing your next video.</span></div>
+</div>
+</div></section>
+
+<section id="quem"><div class="wrap">
+<span class="chip">Who it’s for</span>
+<h2>What each person <span class="amb">gets</span></h2>
+<p class="sub">For anyone who records now and then or every week and doesn’t want to spend the night editing.</p>
+<div class="grid g2">
+<div class="card"><img alt="Teacher at home with a camera on a tripod, looking at a video timeline on a laptop" class="quem-img" loading="lazy" src="../assets/quem-aula.jpg"/><h3>🎓 People who record lessons or courses</h3><p><strong>You get:</strong> every lesson with the same look, without editing them one by one. Cuts, on-screen text, and volume follow the same rules.</p><p><strong>And more:</strong> record at your own pace. If you mess up a line, say “command, cut this line, command,” and it will be removed in the edit.</p></div>
+<div class="card"><img alt="Bakery owner at the counter recording bread with a phone on a stand" class="quem-img" loading="lazy" src="../assets/quem-negocio.jpg"/><h3>🏪 Small businesses that post videos</h3><p><strong>You get:</strong> a finished product video without hiring an editor or learning editing software.</p><p><strong>And more:</strong> vertical videos for social media follow the same rules, with their own rulebook.</p></div>
+<div class="card"><img alt="Content creator at a desk with a microphone and two monitors showing a video edit" class="quem-img" loading="lazy" src="../assets/quem-criador.jpg"/><h3>🎙️ Content creators</h3><p><strong>You get:</strong> your style written in numbers, so it doesn’t depend on anyone’s mood or an editor: how often the image changes, how many words appear on screen, when the first graphic appears.</p><p><strong>And more:</strong> each new video starts from the rules you’ve already written, not from scratch.</p></div>
+<div class="card"><img alt="Woman on her sofa at home with a laptop on her lap, watching a family video" class="quem-img" loading="lazy" src="../assets/quem-curioso.jpg"/><h3>🙂 Curious people</h3><p><strong>You get:</strong> a polished edit of your trip or family video, without opening an editing program.</p><p><strong>And more:</strong> see how AI works on your computer, following rules you wrote.</p></div>
+</div>
+</div></section>
+
+<section id="dia"><div class="wrap">
+<span class="chip">In your day</span>
+<h2>How this changes your <span class="amb">recording day</span></h2>
+<div class="grid g2">
+<div class="card"><h3>🎤 “I messed up a line while recording”</h3><p><strong>Today:</strong> you stop, record it again, then hunt for the right spot in the edit.</p><p><strong>With the kit:</strong> say “command, cut this line, that was bad, command” and keep going. Claude finds the instruction, follows it, and removes your words from the video.</p></div>
+<div class="card"><h3>🖼️ “It’s just my face talking”</h3><p><strong>Today:</strong> you spend hours searching image libraries, or give up.</p><p><strong>With the kit:</strong> Claude lists where a supporting image would help and what it could show. You approve the list, then create the images with the image tool you already use.</p></div>
+<div class="card"><h3>📝 “There’s a part somewhere in the middle…”</h3><p><strong>Today:</strong> you describe the change from memory, and the editor can’t find the spot.</p><p><strong>With the kit:</strong> watch at 2 or 3 times the speed, press a key where you want a change, and write a note. Each comment is tied to the exact second.</p></div>
+<div class="card"><h3>🔊 “One video is loud, the next is quiet”</h3><p><strong>Today:</strong> viewers change the volume for every video.</p><p><strong>With the kit:</strong> the voice always has the same volume, and the music stays below it. Sound effects come from your own sound library.</p></div>
+</div>
+<div class="prova" style="margin-top:22px">
+<h3 style="margin-bottom:14px">⏰ A morning with your first video <span class="mut" style="font:400 .9rem Inter">(example, not a measurement)</span></h3>
+<ol class="tl">
+<li><span class="h">9:00</span><b>Pick 5 videos whose editing you like.</b><br/><span class="mut">Not the subject: the editing. Claude looks at frames every few seconds and gives you your style in numbers.</span></li>
+<li><span class="h">9:30</span><b>Give it your raw footage.</b><br/><span class="mut">It cuts pauses and repeats, follows your “command … command” instructions, and edits only the first minute.</span></li>
+<li><span class="h">10:00</span><b>Two or three rounds on the first minute.</b><br/><span class="mut">“Smaller text,” “graphic sooner.” Once you like it, it records what changed in your style.</span></li>
+<li><span class="h">10:30</span><b>Approve the supporting images, and it edits the rest of the video.</b><br/><span class="mut">They all use the same style, so the video feels like part of a series.</span></li>
+<li><span class="h">10:50</span><b>Watch at 2× and comment at the exact second.</b><br/><span class="mut">It applies each comment, adds your sounds, and adjusts the volume.</span></li>
+<li><span class="h">11:00</span><b>Your corrections become rules.</b><br/><span class="mut">For the next video, give it the raw footage and say: “new video, start with the first minute.”</span></li>
+</ol>
+</div>
+</div></section>
+
+<section id="video"><div class="wrap">
+<span class="chip">Video</span>
+<h2>Video in production</h2>
+<!-- VIDEO: entra o explicavideo do projeto quando publicado -->
+<p class="sub">The kit’s explainer video is in production and will appear here when it’s published. For now, follow the steps below in <a href="#comecar">Get started</a>.</p>
+</div></section>
+
+<section id="como"><div class="wrap">
+<span class="chip">How it works</span>
+<h2>Five steps, <span class="amb">no jargon</span></h2>
+<figure style="margin:18px 0 22px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img alt="Claude edits your video in 5 steps: your style in numbers, just 1 minute first, images you approve, comments at the exact time, balanced sound and voice, each correction becomes a rule" loading="lazy" src="../assets/banner-grade-en.jpg" style="width:100%;display:block"/></figure>
+
+<div class="passo"><div class="n">1</div><div>
+<h3>Your style, written in numbers</h3>
+<p>It’s like giving a <strong>written recipe</strong> instead of saying, “make it the way I like it.” Pick about 5 videos whose editing you like. Claude describes what they have in common with numbers: how often the image changes, how many words appear on screen, when the first graphic appears, and where the text sits.</p>
+<div class="ex"><b>Example rule:</b> “no more than 4 words on screen at once,” “change the image every 4 to 6 seconds.” If it’s unsure, it writes “I don’t know” instead of making something up.</div>
+</div></div>
+
+<div class="passo"><div class="n">2</div><div>
+<h3>Just the first minute, first</h3>
+<p>It’s like <strong>tasting the seasoning before serving the whole pot</strong>. It edits the first 60 seconds. You say what doesn’t feel right, and after 2 or 3 rounds, the style is set. Then it edits the rest.</p>
+<div class="ex"><b>Recording tip:</b> when you want to give an editing instruction, say “command,” give the instruction, then say “command” again. It’s a note to the editor recorded in the video itself, and it disappears from the final version.</div>
+</div></div>
+
+<div class="passo"><div class="n">3</div><div>
+<h3>Supporting images you approve first</h3>
+<p>A supporting image appears while you speak: a hand holding coffee, a road, a card on a table. It’s like <strong>approving the menu before going to the kitchen</strong>: Claude suggests an image for each section and explains why. It creates the images only after you approve them. Use any image or video tool you already have; the kit doesn’t depend on one.</p>
+<div class="ex"><b>Signature style:</b> light paper background, dark borders, and blurred edges. Set it once, and every image matches, so the video feels like part of a series. <b>Changing the background behind you</b> works for short sections, just a few seconds. Use it at the start, where holding attention matters most.</div>
+</div></div>
+
+<div class="passo"><div class="n">4</div><div>
+<h3>Polish with comments at the exact second</h3>
+<p>The kit includes a <strong>review page</strong> that opens in your browser, with no internet connection. Watch at 2 or 3 times the speed. When you want a change, press C and write a note. It’s like <strong>putting a sticky note on the right second</strong> of the video. When you’re done, download the comments and give them to Claude. It applies them one by one.</p>
+<div class="ex"><b>Sound:</b> effects come from your own sound library, downloaded once. Voice is set to −14 LUFS, a measure of perceived volume. In practice, every video has the same voice volume, and the music stays below it.</div>
+</div></div>
+
+<div class="passo"><div class="n">5</div><div>
+<h3>Each correction becomes a rule</h3>
+<p>In your next chat, the AI won’t remember anything. That’s why the kit includes a <strong>rulebook</strong> that keeps growing: at the end of each video, Claude turns your corrections into short rules and reads them before editing the next one. That’s how the second video takes less time than the first.</p>
+<div class="ex"><b>Rules already in the book:</b> “the last take counts: remove retakes, pauses, and breaths,” “one screen, one idea.” Delete anything that doesn’t fit you.</div>
+</div></div>
+
+<div class="card" style="margin-top:20px"><h3>⚠️ What the kit does NOT promise</h3><ul>
+<li><strong>It doesn’t edit without you.</strong> You approve the style, the first minute, and the image list. This is on purpose: creating images uses credits with the tool you use.</li>
+<li><strong>The first video isn’t instant.</strong> Plan for about 2 hours for the style, editing, and rules.</li>
+<li><strong>It doesn’t create images by itself.</strong> It writes a prompt for each image. Your image tool creates them.</li>
+<li><strong>It can’t fix bad audio.</strong> If the recording has noise or echo, clean up the voice first. People forgive simple images, but bad audio is hard to forgive.</li>
+<li><strong>Changing the background doesn’t work for the whole video.</strong> Use it only for short sections.</li>
+</ul></div>
+</div></section>
+
+<section id="comecar"><div class="wrap">
+<span class="chip">Get started</span>
+<h2>Ask Claude to <span class="amb">set everything up</span></h2>
+<p class="sub">You don’t install anything by hand or need to understand the files. Claude reads the kit, prepares a folder for your video, and guides you through step 1. It won’t edit anything until you say yes.</p>
+<div class="grid g3">
+<div class="card"><h3>1. Open Claude Code in your video folder</h3><p><strong>Claude Code</strong> is the Claude assistant that works on your computer. It comes with a paid Claude subscription and has versions for Windows and Mac. It opens in a text window, but you can chat in English.</p></div>
+<div class="card"><h3>2. Paste the request below</h3><p>It tells Claude to read the kit, copy what it needs into your folder, and tell you which references to gather.</p></div>
+<div class="card"><h3>3. Say yes when you’re ready</h3><p>It explains each step before doing anything. Gather your references, give it the raw footage, and approve the first minute.</p></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>🧰 Don’t have Claude Code yet?</h3><p>It’s an assistant you install once on your computer (Windows or Mac), and it comes with a paid Claude subscription. Its page has the download button and setup steps: <a href="https://claude.com/product/claude-code" rel="noopener" target="_blank">Claude Code</a>.</p></div>
+<p class="mut" style="margin-top:20px">You don’t need to understand the text below. It’s for the AI. Copy and paste it.</p>
+<div class="pedido" style="margin-top:8px">
+<pre id="pedidoTxt">Read the “Claude edits your video” kit at https://github.com/inematds/claude-edita-seu-video
+(README, CLAUDE.md, prompts/ and ferramentas/).
+1. Copy CLAUDE.md, the regras/ folder, and the ferramentas/ folder into this folder.
+   If my computer is missing a tool, tell me which one and why before installing it.
+2. Explain the kit’s 5 steps in simple language.
+3. Guide me through step 1 (prompts/01-estilo.md): tell me what to put in inspiracao/
+   and where to put my raw video.
+Reply in English.</pre>
+<button class="btn" id="copiarPedido" style="margin-top:10px" type="button">Copy the request</button>
+</div>
+<div class="grid g2" style="margin-top:16px">
+<div class="card"><h3>🌐 Want to use it without installing anything?</h3><p>There’s no online version. The kit works on your computer with your videos because that’s where the raw footage, references, and sound library are.</p></div>
+<div class="card"><h3>⬇️ Where can I download it?</h3><p>There’s no installer: the kit is a small folder with requests for each step, a review page, and two small tools. The request above tells Claude to download it. If you want the files:</p><p><a class="btn ghost" href="https://github.com/inematds/claude-edita-seu-video/archive/refs/heads/main.zip">Download the kit (ZIP)</a></p></div>
+</div>
+<div class="grid g2" style="margin-top:16px">
+<div class="card"><h3>🔒 What about my videos?</h3><p>The video stays on your computer. But Claude reads the speech transcript and the frames it looks at through Claude’s service. Keep this in mind if your video is confidential.</p></div>
+<div class="card"><h3>🛠️ Prefer to set it up by hand?</h3><p>The commands, tools, requirements, and tests are in the GitHub README.</p><p><a class="btn ghost" href="https://github.com/inematds/claude-edita-seu-video/blob/main/README.en.md#technical-installation" rel="noopener" target="_blank">View the technical installation</a></p></div>
+</div>
+</div></section>
+
+<section id="prova"><div class="wrap">
+<span class="chip">The proof</span>
+<h2>Tested before it <span class="amb">reached you</span></h2>
+<p class="sub">Verified on 11/26/2026 on a Linux computer: the kit’s small components pass the tests, and pause cutting worked on a real video. We haven’t tested it on Windows or Mac yet.</p>
+<div class="stats">
+<div class="stat"><b>10 out of 10</b><span>tests pass. They check that it finds “command … command” instructions in Portuguese and English, cuts pauses, reads subtitles, and that the review page works without internet.</span></div>
+<div class="stat"><b>180.9 s → 179.6 s</b><span>In a real 3-minute video, pauses were cut automatically, from transcript to final file, without any manual work.</span></div>
+<div class="stat"><b>No manual tweaking</b><span>from the transcript to the edited video: selecting the clips and making the cuts ran from start to finish.</span></div>
+</div>
+<div class="prova" style="margin-top:20px">
+<ol class="tl">
+<li><b>Why did it cut so little?</b><br/><span class="mut">The test video featured an avatar, and avatar speech has almost no pauses. A camera recording with hesitations and breaths gives it much more to cut.</span></li>
+<li><b>What does the test show?</b><br/><span class="mut">The speech → sections → cut video process works by itself. Style, images, and sound depend on your references and approvals.</span></li>
+</ol>
+<p class="rod">See the test details in <a href="https://github.com/inematds/claude-edita-seu-video/blob/main/exemplos/prova-real.md" rel="noopener" target="_blank">exemplos/prova-real.md</a> (in Portuguese).</p>
+</div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+<span class="chip">Common questions</span>
+<h2>Before you <span class="amb">get started</span></h2>
+<div class="grid g2">
+<div class="card"><h3>Do I need to know how to code?</h3><p>No. Paste the requests and chat in English. The commands are in the README for anyone who prefers to do it by hand.</p></div>
+<div class="card"><h3>Do I need video editing software?</h3><p>No. The kit uses two small, free tools: one that turns your speech into text with the timing of each word, and another that cuts the video. Claude checks whether you already have them and asks your permission before installing them.</p></div>
+<div class="card"><h3>How much does it cost?</h3><p>The kit and this guide are free. Claude Code comes with a paid Claude subscription. The image tool you use may charge credits for supporting images.</p></div>
+<div class="card"><h3>Does it work with the image tool I already use?</h3><p>Yes. The kit doesn’t depend on one. Claude writes a request for each image in your style, and you create it wherever you prefer, through Claude or the tool’s website.</p></div>
+<div class="card"><h3>Does it work for vertical social media videos?</h3><p>Yes. It’s the same system, with its own rulebook for vertical videos: face at the top or bottom, text in the center, up to 60 seconds.</p></div>
+<div class="card"><h3>What if I don’t have any references?</h3><p>Pick videos on any subject whose editing you like. What matters is the pace, on-screen text, and sound, not the topic.</p></div>
+</div>
+<p class="fonte" style="margin-top:22px">What about you: how many hours of your week does editing take today? The kit is free at inema.club, right on the web.</p>
+</div></section>
+</main>
+
+<footer>
+<div class="wrap">
+<div class="pill">Free kit</div><div class="pill">Runs on Claude Code</div><div class="pill">PT · EN · ES</div>
+<p style="margin-top:18px">Claude edits your video · INEMA kit · free at inema.club, right on the web ·
+      <a href="https://github.com/inematds/claude-edita-seu-video">inematds/claude-edita-seu-video</a> ·
+      <a href="https://inema.club">INEMA.CLUB</a></p>
+</div>
+</footer>
+<script>
+  (function(){
+    var KEY='claude-edita-seu-video-theme';
+    var b=document.body, t=document.getElementById('themeToggle');
+    try{ if(localStorage.getItem(KEY)==='light'){ b.classList.add('light'); t.textContent='☀️'; } }catch(e){}
+    t.addEventListener('click',function(){
+      var light=b.classList.toggle('light');
+      t.textContent=light?'☀️':'🌙';
+      try{ localStorage.setItem(KEY, light?'light':'dark'); }catch(e){}
+    });
+  })();
+  (function(){
+    var bt=document.getElementById('copiarPedido'), tx=document.getElementById('pedidoTxt');
+    if(!bt||!tx) return;
+    var orig=bt.textContent;
+    bt.addEventListener('click',function(){
+      try{ navigator.clipboard.writeText(tx.textContent).then(function(){ bt.textContent='Copied ✓'; setTimeout(function(){bt.textContent=orig;},2000); }); }catch(e){}
+    });
+  })();
+</script>
+</body>
+</html>

@@ -12,11 +12,11 @@ ferramentas pequenas, para isso virar sistema e não começar do zero a cada ví
 
 ## O que é
 
-Editar vídeo toma horas e exige programa caro. Este kit gratuito ensina o Claude Code, a IA da Anthropic que
-trabalha dentro do seu computador, a editar os seus vídeos do seu jeito. Você mostra uns 5 vídeos cuja edição
-admira, ele escreve o seu estilo em números, edita primeiro só 1 minuto para você aprovar, propõe imagens de apoio,
-aplica os seus comentários marcados no tempo exato e transforma cada correção em regra, para o próximo vídeo sair
-mais rápido. Precisa do Claude Code (assinatura), do ffmpeg e do Python 3.9 ou mais novo.
+**Gravar é a parte fácil. O que come a semana é editar.** Este kit gratuito ensina o Claude Code (a IA da Anthropic
+que trabalha dentro do seu computador) a editar os seus vídeos do seu jeito. Você mostra uns 5 vídeos cuja edição
+admira, ele escreve o seu estilo em números, edita primeiro só 1 minuto para você aprovar, propõe as imagens de apoio,
+aplica os seus comentários no segundo exato e transforma cada correção em regra. Serve para quem grava aula, para o
+pequeno negócio que posta vídeo e para quem cria conteúdo. Precisa de um computador, da assinatura paga do Claude e de duas ferramentas gratuitas que o Claude instala com o seu sim.
 
 ## Comece colando isto no Claude Code (aberto na pasta do seu vídeo)
 
