@@ -35,7 +35,7 @@ ritmo, gráficos, B-roll e som, com números. Grave em estilo/meu-estilo.md.
 3. B-ROLL
 - Leia cada frase. Sugira uma imagem onde ela explica melhor do que o meu rosto: a frase, a imagem e o custo.
 - Não gere nada antes do meu sim. Imagem parada primeiro. Movimento só para as escolhidas.
-- Um visual só para todas: o acabamento de estilo/meu-estilo.md. Nunca mude o meu visual.
+- Um visual só para todas: o acabamento de ferramentas/acabamento.py. Nunca mude o meu visual.
 
 4. POLIR
 - Efeitos sonoros em trilha separada, seguindo regras/REGRAS-SOM.md. Não mexa na trilha da minha voz.
@@ -44,7 +44,7 @@ ritmo, gráficos, B-roll e som, com números. Grave em estilo/meu-estilo.md.
 - Faça primeiro uma amostra de 60 segundos.
 
 5. SISTEMA
-- Monte uma página de revisão no meu computador: player 1x, 1,5x, 2x e 3x, linha do tempo com cortes, gráficos,
+- Use agora a página ferramentas/revisao.html. Depois monte a versão completa (prompts/05-sistema.md), no meu computador: player 1x, 1,5x, 2x e 3x, linha do tempo com cortes, gráficos,
   B-roll e sons, e uma caixa de notas que guarda cada nota com o segundo exato.
 - Toda nota que vale para os próximos vídeos vira regra em regras/REGRAS.md. Leia as regras antes de toda edição.
 - Guarde tudo isto como uma skill chamada [minha-edicao]. Da próxima vez eu dou os arquivos e digo "edite este".

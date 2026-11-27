@@ -10,8 +10,8 @@ Antes de editar QUALQUER vídeo nesta pasta:
 3. B-roll: proponha a lista e espere a aprovação antes de gerar qualquer imagem/vídeo (custa crédito);
    imagem parada primeiro, movimento só nas vencedoras, acabamento com `ferramentas/acabamento.py`.
 4. Ferramentas: `ferramentas/comandos.py` (ordens faladas), `ferramentas/cortes.py` (pausas e trechos),
-   `ferramentas/revisao.html` (comentários com tempo), `ferramentas/acabamento.py` (visual único do B-roll). Testes: `python3 -m unittest discover -s tests`.
-5. Commits neste repo: autor `inematds <inematds@gmail.com>`. Nunca commitar vídeo bruto.
+   `ferramentas/revisao.html` (comentários com tempo), `ferramentas/acabamento.py` (visual único do B-roll).
+5. Nunca commitar nem apagar vídeo bruto; cada versão nova é um arquivo novo.
 
 ## Self-learning
 
