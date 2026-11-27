@@ -11,6 +11,8 @@ sys.path.insert(0, str(RAIZ / "ferramentas"))
 from comandos import achar  # noqa: E402
 from cortes import ffmpeg, trechos  # noqa: E402
 from transcricao import Palavra, ler  # noqa: E402
+import acabamento  # noqa: E402
+import shutil  # noqa: E402
 
 
 def frase(texto, ini=0.0, passo=0.4):
@@ -90,6 +92,30 @@ class Pagina(unittest.TestCase):
         self.assertNotIn("<script src", h)
         for x in ("playbackRate", "comentarios", "localStorage"):
             self.assertIn(x, h)
+
+
+class Acabamento(unittest.TestCase):
+    def test_filtro_tem_as_cinco_camadas(self):
+        f = acabamento.filtro(textura=True)
+        for parte in ("saturation=", "colorbalance", "blend=all_mode=softlight", "boxblur", "vignette", "noise"):
+            self.assertIn(parte, f)
+        self.assertNotIn("softlight", acabamento.filtro(textura=False))
+
+    def test_video_mantem_audio_e_imagem_um_quadro(self):
+        v = acabamento.comando("a.mp4", "b.mp4", "papel.jpg")
+        self.assertIn("0:a?", v)
+        self.assertIn("-loop", v)
+        i = acabamento.comando("a.jpg", "b.jpg")
+        self.assertIn("-frames:v", i)
+
+    @unittest.skipUnless(shutil.which("ffmpeg"), "sem ffmpeg")
+    def test_gera_imagem_de_verdade(self):
+        with tempfile.TemporaryDirectory() as d:
+            ent, sai = f"{d}/in.jpg", f"{d}/out.jpg"
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "testsrc2=s=320x180",
+                            "-frames:v", "1", ent], check=True)
+            self.assertEqual(acabamento.main([ent, sai]), 0)
+            self.assertGreater(Path(sai).stat().st_size, 1000)
 
 
 if __name__ == "__main__":

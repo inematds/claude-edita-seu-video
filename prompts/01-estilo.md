@@ -22,3 +22,26 @@ Não edite nada ainda.
 ```
 
 **Resultado:** `estilo/meu-estilo.md` — o seu estilo escrito em números. É ele que o Claude vai seguir.
+
+## Mais fundo: a folha de medição
+
+Quando quiser medir uma referência com precisão (vale fazer em 2 ou 3 delas):
+
+```text
+Para cada vídeo, olhe só os primeiros 60 segundos.
+1. Faça folhas de imagens: 2 quadros por segundo, 10 segundos por folha, com o tempo escrito em cada quadro.
+2. Ache cada corte. Diga quantos cortes há por minuto e quanto dura cada tomada.
+3. Dê nome a cada tomada: rosto, rosto com texto, tela dividida, gravação de tela, gráfico cheio, B-roll,
+   cartão de título. Diga quantos segundos de cada tipo.
+4. Os 3 primeiros segundos: o que aparece, o que é dito, que texto surge.
+5. Texto: o jeito da fonte, o peso, a cor, o tamanho em % da altura da tela, a posição, quantas palavras por vez.
+6. Cor e textura: as 5 cores principais em código hex, o fundo, o grão, as bordas.
+7. Som: tem música desde o começo? qual o andamento? cada efeito com o tempo e a coisa em que ele cai.
+8. Os três movimentos que fazem esse estilo. Um ponto fraco.
+Meça, não chute. O que não der para medir, escreva "não tenho certeza".
+Não toque nenhum som em voz alta. Baixe um vídeo de cada vez.
+```
+
+**A regra:** mostre ao Claude como é o bom antes de pedir.
+
+**O que dá errado:** pedir "deixa bonito". Sem números, toda edição sai com a mesma cara de IA.

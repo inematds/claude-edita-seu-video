@@ -4,47 +4,57 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-You record, and editing eats up your week. With Claude, you hand over the raw footage and get back an edited video **in your
-style**: cuts, graphics, supporting images, and sound. This kit gives you a 5-step process, with ready-made prompts, a review page, and two
-small tools, to turn it into a system instead of starting from scratch with every video.
+You record, and editing eats your week. With Claude, you hand over the raw footage and get back a video edited **in your
+style**: cuts, graphics, supporting images and sound. This kit is the path in 5 steps, with ready-made prompts (and a master prompt with everything), sound rules,
+a checklist, a review page and three small tools, so this becomes a system instead of starting from scratch with every video.
 
-📖 [Guide](https://inematds.github.io/claude-edita-seu-video/guia/en/) (landing page + step-by-step): **https://inematds.github.io/claude-edita-seu-video/guia/en/**
+📖 Guide (landing + step by step): **https://inematds.github.io/claude-edita-seu-video/guia/en/**
 
-🎬 Vídeo: https://www.youtube.com/watch?v=OoSlNZaieuE
+🎬 Video: https://www.youtube.com/watch?v=OoSlNZaieuE
 
 ## What it is
 
-**Recording is the easy part. Editing is what eats up your week.** This free kit teaches Claude Code (Anthropic’s AI that
-works on your computer) to edit your videos your way. You show it about 5 videos whose editing you admire; it describes
-your style in numbers, edits just 1 minute first for you to approve, proposes supporting images, applies your comments at
-the exact time, and turns each correction into a rule. It works for people recording lessons, small businesses posting
-videos, and content creators. You’ll need a computer, a paid Claude subscription, and two free tools that Claude installs with your permission.
+**Recording is the easy part. What eats the week is editing.** This free kit teaches Claude Code (Anthropic's AI
+that works inside your computer) to edit your videos your way. You show it about 5 videos whose editing you
+admire, it writes down your style in numbers, edits just 1 minute first for you to approve, proposes the supporting images,
+applies your comments at the exact second and turns each correction into a rule. It is for people who record lessons, for the
+small business that posts videos and for content creators. You need a computer, a paid Claude subscription and two free tools that Claude installs once you say yes.
 
-## Start by pasting this into Claude Code (open in your video folder)
+## Start by pasting this into Claude Code (opened in your video's folder)
 
 ```text
-Read the repository https://github.com/inematds/claude-edita-seu-video (README, CLAUDE.md, prompts/, and ferramentas/).
-Copy CLAUDE.md, the regras/ folder, and the ferramentas/ folder into this folder.
-Then guide me through step 1 (prompts/01-estilo.md): tell me what to put in the inspiracao/ folder,
-and don't edit anything until I tell you to.
-Please reply in English.
+Read the repository https://github.com/inematds/claude-edita-seu-video (README, CLAUDE.md, prompts/ and ferramentas/).
+Copy CLAUDE.md, the regras/ folder and the ferramentas/ folder into this folder.
+Then guide me through step 0 (prompts/00-preparar.md) and step 1 (prompts/01-estilo.md): tell me what to put in the inspiracao/ folder
+and do not edit anything until I tell you to.
+Reply to me in English.
 ```
 
 ## The 5 steps
 
 | step | what you do | what Claude does | prompt |
 |---|---|---|---|
-| 1. Style | gather ~5 videos whose editing you admire | describes your style in numbers (`estilo/meu-estilo.md`) | `prompts/01-estilo.md` |
-| 2. 60 seconds | record (and say “command … command” to give instructions) | transcribes, cuts, follows the instructions, and edits just 1 minute; 2–3 rounds | `prompts/02-primeiros-60s.md` |
-| 3. B-roll | approve the list of images | proposes the right image for each segment, generates it with the image generator you already use, and places it at the right time | `prompts/03-broll.md` |
-| 4. Polish | comment at the exact time while watching at 2–3× | applies each comment, adds your sounds, and adjusts the volume | `prompts/04-polir.md` |
-| 5. System | — | turns each correction into a rule (`regras/REGRAS.md`) | `prompts/05-sistema.md` |
+| 0. Prepare | set up the folder (raw footage, inspiration, sounds) | checks what is missing, without spending credits | `prompts/00-preparar.md` (in Portuguese) |
+| 1. Style | gather ~5 videos whose editing you admire | measures cuts, text, colors and sound and writes your style in numbers (`estilo/meu-estilo.md`) | `prompts/01-estilo.md` |
+| 2. 60 seconds | record (and say "command … command" to give orders) | transcribes, cuts, shows what it cut, follows the orders, makes the graphics (with a library) and edits only 1 minute; 2–3 rounds | `prompts/02-primeiros-60s.md` |
+| 3. B-roll | approve the list of images | proposes the ideas with their cost, makes a still image first and motion only for the chosen ones, with a single look ("paper" finish in code) | `prompts/03-broll.md` |
+| 4. Polish | comment at the exact timestamp, watching at 2–3× | applies each comment, fixes the voice, adds effects following the 14 sound rules, checks the crop | `prompts/04-polir.md` |
+| 5. System | give your notes | turns each correction into a rule, builds the complete review page and saves everything in a skill | `prompts/05-sistema.md` |
+| Bonus: Shorts | pick a creator | measures their pacing and cuts your vertical video that way | `prompts/06-shorts.md` |
 
-Any image or video generator will work; the kit does not depend on any particular one.
+Prefer a single prompt? `prompts/00-mestre.md` runs the 5 steps and stops at each one, waiting for your yes.
+To keep track: [`CHECKLIST.md`](CHECKLIST.md) (in Portuguese).
+
+Any image or video generator works; the kit does not depend on any.
+
+**What comes ready and tested × what Claude builds for you:** the tools `comandos.py`, `cortes.py`,
+`acabamento.py` and the `revisao.html` page come ready and have tests. The complete review page (B-roll and
+effect toggles, timeline in tracks, "put it back"), camera and screen sync, the skill and the single command are
+requested in the step 5 prompts: Claude writes them on your computer, for your project.
 
 ## Proof
 
-10 tests passing, and pause removal run on a real 3-minute video (180.9 s → 179.6 s, file generated by
+13 tests passing, the B-roll finish applied to a photo and a clip, and the pause cutting run on a real 3-minute video (180.9 s → 179.6 s, file generated by
 ffmpeg). Details in [`exemplos/prova-real.md`](exemplos/prova-real.md) (in Portuguese).
 
 ---
@@ -52,22 +62,26 @@ ffmpeg). Details in [`exemplos/prova-real.md`](exemplos/prova-real.md) (in Portu
 ## Technical installation
 
 **Requirements:** Claude Code (subscription) · `ffmpeg` · Python 3.9+ (standard library only) · for transcription,
-a local Whisper (e.g., `faster-whisper`) or any service that returns SRT/VTT or JSON with word-level timestamps.
+a local Whisper (e.g. `faster-whisper`) or any service that returns SRT/VTT or JSON with word-level timestamps.
 
 ```bash
 git clone https://github.com/inematds/claude-edita-seu-video
 cd claude-edita-seu-video
-python3 -m unittest discover -s tests        # 10 tests
+python3 -m unittest discover -s tests        # 13 testes
 ```
 
 | file | what it does |
 |---|---|
-| `ferramentas/comandos.py` | finds spoken instructions “command … command” (or “command”) in the transcript, with timestamps; `--json` saves the list |
+| `ferramentas/comandos.py` | finds the spoken orders "command … command" (or "comando") in the transcript, with timestamps; `--json` saves the list |
 | `ferramentas/cortes.py` | builds the segments to keep (removes pauses > `--pausa`, `--remover ini-fim`, `--tirar-comandos`) and prints the ffmpeg command (`--video --saida`) |
-| `ferramentas/transcricao.py` | reads Whisper JSON (segments/words), a word list, SRT, or VTT |
-| `ferramentas/revisao.html` | local page: opens the video, 1×/1.5×/2×/3× playback, press C to comment at a time, exports `.json` for Claude |
-| `prompts/01…05` | one prompt per step (in Portuguese) |
-| `regras/REGRAS.md` | example rules; they grow with each video |
+| `ferramentas/transcricao.py` | reads Whisper JSON (segments/words), word lists, SRT or VTT |
+| `ferramentas/acabamento.py` | gives the supporting image or clip the single look: less color, warm tone, paper texture (`--textura`), blurred and darkened edges, grain |
+| `ferramentas/revisao.html` | local page: opens the video, 1×/1.5×/2×/3×, the C key comments at the timestamp, exports `.json` for Claude |
+| `prompts/00-preparar.md`, `00-mestre.md` | what you need + a no-cost check; the 5 steps in a single prompt |
+| `prompts/01…05`, `06-shorts.md` | one prompt per step; Shorts bonus |
+| `regras/REGRAS.md` (in Portuguese) | example rules; they grow with each video |
+| `regras/REGRAS-SOM.md` | the 14 sound effect rules and the "which sound for which moment" table |
+| `CHECKLIST.md` | a single screen to tick off each stage |
 | `regras/REGRAS-SHORTS.md` | example rules for vertical video (Shorts/Reels) |
 | `CLAUDE.md` | tells Claude to read the style and rules before editing |
 
@@ -76,22 +90,26 @@ Examples:
 ```bash
 python3 ferramentas/comandos.py transcricao.json
 python3 ferramentas/cortes.py transcricao.json --tirar-comandos --pausa 0.7 --video bruto.mp4 --saida cortado.mp4
-xdg-open ferramentas/revisao.html   # or open the file in your browser
+python3 ferramentas/acabamento.py broll/cafe.jpg broll/cafe-papel.jpg --textura papel.jpg
+xdg-open ferramentas/revisao.html   # ou abra o arquivo no navegador
 ```
 
 ## The process, start to finish
 
 | # | step | command | who does it |
 |---|---|---|---|
+| 0 | prepare the folder and check, at no cost | `prompts/00-preparar.md` | 🧠 you + Claude |
 | 1 | style from ~5 references | `prompts/01-estilo.md` | 🧠 you + Claude |
 | 2 | transcribe with word-level timestamps | local Whisper → `transcricao.json` | ⚙️ script |
-| 3 | find spoken instructions | `python3 ferramentas/comandos.py transcricao.json` | ⚙️ script |
-| 4 | cut pauses and instructions | `python3 ferramentas/cortes.py … --tirar-comandos --video … --saida …` | ⚙️ script |
+| 3 | find the spoken orders | `python3 ferramentas/comandos.py transcricao.json` | ⚙️ script |
+| 4 | cut pauses and orders | `python3 ferramentas/cortes.py … --tirar-comandos --video … --saida …` | ⚙️ script |
 | 5 | edit the first 60 s, 2–3 rounds | `prompts/02-primeiros-60s.md` | 🧠 you + Claude |
-| 6 | approved B-roll, placed at the right time | `prompts/03-broll.md` | 🧠 you + Claude |
-| 7 | review with comments at specific times | `ferramentas/revisao.html` → `.json` | 🧠 you |
-| 8 | apply comments + sound | `prompts/04-polir.md` | 🧠 Claude |
-| 9 | turn corrections into rules | `prompts/05-sistema.md` | 🧠 Claude |
+| 6 | B-roll: ideas → still image → motion for the winners | `prompts/03-broll.md` | 🧠 you + Claude |
+| 6b | single look for the B-roll | `python3 ferramentas/acabamento.py … --textura papel.jpg` | ⚙️ script |
+| 7 | review with timestamped comments | `ferramentas/revisao.html` → `.json` | 🧠 you |
+| 8 | apply comments, voice, effects following the sound rules, crop | `prompts/04-polir.md` + `regras/REGRAS-SOM.md` | 🧠 Claude |
+| 9 | corrections become rules; complete page, skill and single command | `prompts/05-sistema.md` | 🧠 Claude |
+| 10 | Shorts at a creator's pacing | `prompts/06-shorts.md` | 🧠 you + Claude |
 
 ## License
 
